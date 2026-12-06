@@ -97,7 +97,8 @@ Comparison with the paper:
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/ICRA/2018/repos/peteflorence__nanomap
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/peteflorence__nanomap.git
+cd peteflorence__nanomap
 docker build --progress=plain -t osrr/peteflorence__nanomap:demo .
 docker run --rm --name osrr_nanomap osrr/peteflorence__nanomap:demo
 # custom: binning frames history octomap_res seed
