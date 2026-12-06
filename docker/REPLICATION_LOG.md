@@ -4,23 +4,23 @@ year: 2018
 repo: peteflorence__nanomap
 url: https://github.com/peteflorence/nanomap
 commit: 32c987c
-paper: NanoMap: Fast, Uncertainty-Aware Proximity Queries with Lazy Search Over Local 3D Data
+paper: "NanoMap: Fast, Uncertainty-Aware Proximity Queries with Lazy Search Over Local 3D Data"
 languages: C++
 ros: none (core is ROS-free; ROS-only visualizer not built; pcl_conversions replaced by a stub header)
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/CMakeLists.txt, docker/run_demo.sh, docker/stub_include/pcl_conversions/pcl_conversions.h, docker/bench/nanomap_bench.cpp
 base_image: ubuntu:20.04
-gpu_required: no
+gpu_required: "no"
 data: synthetic (ray-cast depth frames of a random sphere/cylinder world, generated in the container)
-demo: builds NanoMap core + nanomap_ros gtest; synthetic 30 Hz depth fly-through with drifting 90 Hz poses, NanoMap vs single-frame k-d tree vs OctoMap(0.6 m)+DynamicEDT3D: insertion/query/pose-correction timings and distance accuracy
+demo: "builds NanoMap core + nanomap_ros gtest; synthetic 30 Hz depth fly-through with drifting 90 Hz poses, NanoMap vs single-frame k-d tree vs OctoMap(0.6 m)+DynamicEDT3D: insertion/query/pose-correction timings and distance accuracy"
 run_command: docker build --progress=plain -t osrr/peteflorence__nanomap:demo . && docker run --rm --name osrr_nanomap osrr/peteflorence__nanomap:demo
 result: success
-result_detail: 80x60: NanoMap insert 0.43 ms/frame vs OctoMap+EDT 4.8 ms, query 3.3 us (in-FOV) / 4.4 us (behind), 1000 queries 3.7-4.8 ms vs 4.9 ms, crossover ~1-1.5k queries; pose correction 0.01-0.7 ms vs 4-225 ms; in-FOV median dist error 0.10 m; gtest 4/5 (VerifyCanUpdateAll fails, upstream bug fixed later in nanomap_ros)
-fixes: missing nanoflann_two.hpp fetched from nanomap_ros@650e80b; ROS pcl_conversions header replaced by stub; missing #include <deque> supplied via stub; kd_tree_two.h has no include guard (include only via nanomap.h); CMakeLists written; nanomap_ros test adapted (SetSensorRange removed)
+result_detail: "80x60: NanoMap insert 0.43 ms/frame vs OctoMap+EDT 4.8 ms, query 3.3 us (in-FOV) / 4.4 us (behind), 1000 queries 3.7-4.8 ms vs 4.9 ms, crossover ~1-1.5k queries; pose correction 0.01-0.7 ms vs 4-225 ms; in-FOV median dist error 0.10 m; gtest 4/5 (VerifyCanUpdateAll fails, upstream bug fixed later in nanomap_ros)"
+fixes: "missing nanoflann_two.hpp fetched from nanomap_ros@650e80b; ROS pcl_conversions header replaced by stub; missing #include <deque> supplied via stub; kd_tree_two.h has no include guard (include only via nanomap.h); CMakeLists written; nanomap_ros test adapted (SetSensorRange removed)"
 image_size: 3.43 GB
 build_minutes: 3
 work_minutes: 35
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
