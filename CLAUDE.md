@@ -36,3 +36,12 @@ docker run --rm osrr/peteflorence__nanomap:demo /opt/nanomap/build/nanomap_bench
 - `nanoflann_two.hpp` and `test/test_nanomap.cpp` are downloaded from `peteflorence/nanomap_ros@650e80b` at build time (`SetSensorRange` line removed from the test).
 - `docker/bench/nanomap_bench.cpp`: synthetic fly-through (spheres + cylinders + ground, ray-cast depth camera with K of upstream `benchmarking_node`, 30 Hz depth, 90 Hz poses with odometry drift). Compares NanoMap vs single-frame k-d tree vs OctoMap(0.6 m)+DynamicEDT3D: insertion time, per-query time (in-FOV, behind, grid sets), accuracy vs analytic distance, Fig.10-style total time vs #queries, Fig.11-style pose-correction time. Exits 0 and prints `[bench] RESULT: PASS` if the checks hold.
 - `docker/run_demo.sh`: runs the gtest (reported, not gating) and the benchmark at 80x60 (binning 4) and 320x240.
+
+## Docker (replication)
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/peteflorence__nanomap:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/peteflorence__nanomap:demo osrr/peteflorence__nanomap:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
